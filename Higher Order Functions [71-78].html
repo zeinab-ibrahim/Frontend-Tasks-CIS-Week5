@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Higher Order Functions</title>
+</head>
+<body>
+<script>
+//1        
+let mix = [1, 2, 3, "E", 4, "l", "z", "e", "r", 5, "o"];
+
+let result1 = mix
+  .map(el => (isNaN(el) ? el : ""))
+  .reduce((acc, el) => acc + el);
+
+console.log(result1);
+
+//2
+let myString = "EElllzzzzzzzeroo";
+
+let result2 = myString
+  .split("")
+  .filter((el, index, arr) => arr.indexOf(el) === index)
+  .reduce((acc, el) => acc + el);
+
+console.log(result2);
+
+//3
+let myArray = ["E", "l", "z", ["e", "r"], "o"];
+
+let result3 = myArray
+  .reduce((acc, el) => acc.concat(el), [])
+  .reduce((acc, el) => acc + el);
+
+console.log(result3);
+
+//4
+let nums = [2, 12, 11, 5, 10, 1, 99];
+
+let result5 = nums.reduce((acc, el) => (el % 2 === 0 ? acc * el : acc + el), 1);
+
+console.log(result5);
+
+</script>
+</body>
+</html>
